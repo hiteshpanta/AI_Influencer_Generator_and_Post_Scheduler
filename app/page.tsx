@@ -16,7 +16,7 @@ export default function Home() {
         {/* 2. Hero Section */}
         <Hero />
 
-        {/* 3. Core Features */}
+        
         <Features />
 
         {/* 4. Auto Post Scheduler Preview */}
