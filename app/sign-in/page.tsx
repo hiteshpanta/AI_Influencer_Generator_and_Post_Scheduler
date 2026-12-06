@@ -4,7 +4,11 @@ import { createClient } from "@/lib/supabase/server";
 import { isSupabaseConfigured } from "@/lib/supabase/env";
 
 interface SignInPageProps {
-  searchParams: Promise<{ next?: string; error?: string }>;
+  searchParams: Promise<{
+    next?: string;
+    error?: string;
+    error_description?: string;
+  }>;
 }
 
 export default async function SignInPage({ searchParams }: SignInPageProps) {
@@ -24,7 +28,8 @@ export default async function SignInPage({ searchParams }: SignInPageProps) {
 
   const errorMessage =
     params.error === "auth_callback_failed"
-      ? "Authentication could not be completed. Please try signing in again."
+      ? params.error_description ||
+        "Authentication could not be completed. Please try signing in again."
       : params.error === "supabase_not_configured"
       ? "Supabase is not configured yet."
       : undefined;
