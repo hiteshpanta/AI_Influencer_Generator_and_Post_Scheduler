@@ -1,8 +1,9 @@
 "use client";
 
+import Link from "next/link";
 import { Check, ArrowRight } from "lucide-react";
 
-export default function Pricing() {
+export default function Pricing({ isAuthenticated = false }: { isAuthenticated?: boolean }) {
   const plans = [
     {
       name: "Starter",
@@ -92,14 +93,14 @@ export default function Pricing() {
               </div>
 
               <div>
-                <a
-                  href="#"
+                <Link
+                  href={isAuthenticated ? "/dashboard" : "/sign-up"}
                   className={plan.popular ? "btn-primary" : "btn-secondary"}
                   style={{ width: "100%", textAlign: "center" }}
                 >
                   <span>{plan.cta}</span>
                   <ArrowRight style={{ width: "1rem", height: "1rem" }} />
-                </a>
+                </Link>
               </div>
             </div>
           ))}

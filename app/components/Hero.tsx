@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect, useRef } from "react";
+import Link from "next/link";
 import {
   Sparkles,
   ArrowRight,
@@ -39,7 +40,7 @@ const BG_IMAGES = [
   },
 ];
 
-export default function Hero() {
+export default function Hero({ isAuthenticated = false }: { isAuthenticated?: boolean }) {
   const [bgIndex, setBgIndex] = useState(0);
   const [isPlaying, setIsPlaying] = useState(true);
   const [isMuted, setIsMuted] = useState(true);
@@ -129,10 +130,14 @@ export default function Hero() {
             </p>
 
             <div>
-              <a href="#pricing" className="btn-primary" style={{ padding: "0.9rem 1.9rem" }}>
+              <Link
+                href={isAuthenticated ? "/dashboard" : "/sign-up"}
+                className="btn-primary"
+                style={{ padding: "0.9rem 1.9rem" }}
+              >
                 <span>Launch Free Persona</span>
                 <ArrowRight style={{ width: "1.1rem", height: "1.1rem" }} />
-              </a>
+              </Link>
             </div>
 
             <div className="hero-feature-pills">

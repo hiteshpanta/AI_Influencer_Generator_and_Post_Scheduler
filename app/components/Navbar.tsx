@@ -1,9 +1,15 @@
 "use client";
 
 import Link from "next/link";
-import { Bot, ArrowRight } from "lucide-react";
+import { Bot, ArrowRight, LogOut } from "lucide-react";
+import { signOutAction } from "@/app/auth/actions";
 
-export default function Navbar() {
+interface NavbarProps {
+  isAuthenticated?: boolean;
+  userEmail?: string | null;
+}
+
+export default function Navbar({ isAuthenticated = false, userEmail }: NavbarProps) {
   return (
     <header className="navbar">
       <div className="container">
@@ -26,12 +32,49 @@ export default function Navbar() {
             <a href="#faq" className="nav-link">FAQ</a>
           </nav>
 
-          {/* Action Button */}
+          {/* Action Buttons */}
           <div className="nav-actions">
-            <a href="#pricing" className="btn-primary" style={{ padding: "0.6rem 1.25rem", fontSize: "0.85rem" }}>
-              <span>Get Started</span>
-              <ArrowRight style={{ width: "1rem", height: "1rem" }} />
-            </a>
+            {isAuthenticated ? (
+              <>
+                <Link
+                  href="/dashboard"
+                  className="btn-primary"
+                  style={{ padding: "0.6rem 1.25rem", fontSize: "0.85rem" }}
+                  title={userEmail ?? undefined}
+                >
+                  <span>Get Started</span>
+                  <ArrowRight style={{ width: "1rem", height: "1rem" }} />
+                </Link>
+                <form action={signOutAction}>
+                  <button
+                    type="submit"
+                    className="btn-secondary"
+                    style={{ padding: "0.6rem 1rem", fontSize: "0.85rem" }}
+                  >
+                    <LogOut style={{ width: "0.9rem", height: "0.9rem" }} />
+                    <span>Sign Out</span>
+                  </button>
+                </form>
+              </>
+            ) : (
+              <>
+                <Link
+                  href="/sign-in"
+                  className="nav-link"
+                  style={{ fontWeight: 600 }}
+                >
+                  Sign In
+                </Link>
+                <Link
+                  href="/sign-up"
+                  className="btn-primary"
+                  style={{ padding: "0.6rem 1.25rem", fontSize: "0.85rem" }}
+                >
+                  <span>Get Started</span>
+                  <ArrowRight style={{ width: "1rem", height: "1rem" }} />
+                </Link>
+              </>
+            )}
           </div>
         </div>
       </div>
